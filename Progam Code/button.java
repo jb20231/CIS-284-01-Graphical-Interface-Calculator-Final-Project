@@ -18,4 +18,9 @@ public class button {
     private String getSymbol() {
         return symbol;
     }
+
+    private void draw(String symbolImage) {
+        StdDraw.picture(x, y, symbolImage);
+
+    }
 }

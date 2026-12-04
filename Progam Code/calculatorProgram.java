@@ -5,17 +5,35 @@ public class calculatorProgram {
     private int numSymbol = 0;
     private int index = 0;
     
-    graphicSetup.setBackground();
-    graphicSetup.drawBody();
-    graphicSetup.drawDisplay();
-    graphicSetup.placeButtons();
+    private void setGraphics() {
+       
+    }
 
+    private void isClicked() {
     for (int i = 0; i < buttons.length; i++) {
         if (click > buttons[i].getX() - buttonWidth && click < buttons[i].getX() + buttonWidth) {
             if (click > buttons[i].getY() - buttonHeight && click < buttons[i].getY() + buttonHeight) {
-                System.out.println(buttons[i].getSymbol());
+                for (i = 0; i < slotObjects.length; i++) {
+                    if (slotObjects[i].getIntValue() == -1 && slotObjects[i].getStringValue().equals("none")) {
+                        continue;
+                    else if (slotObjects[i].getIntValue() != -1 || !slotObjects[i].getStringValue().equals("none")) {
+                        slotObjects[i].setValue = button.getSymbol();
+                    }
+                    }
+                }
             }
         }
     }
 }
+
+    public static void main(String[] args) {
+        setBackground();
+        drawBody();
+        drawDisplay();
+        placeButtons();
+
+        setGrapihcs();
+    }
+}
+
 

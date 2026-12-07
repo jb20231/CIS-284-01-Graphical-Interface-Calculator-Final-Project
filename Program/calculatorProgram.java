@@ -39,8 +39,7 @@ public class calculatorProgram {
                     if (x < buttons[i].getX() + 1.5 && x > buttons[i].getX() - 1.5) { // checks if the mouse x falls in x range of button
                         if (y < buttons[i].getY() + 1.5 && y > buttons[i].getY() - 1.5) { // checks if the mouse y falls in y range of button
                         for (int j = 0; j < displayValues.length; j++) { // this nested for loop finds the next available slot and passes that slot to the insance method
-                            if (Integer.parseInt(displayValues[j]) == -1) {
-                                System.out.println("test");
+                            if (displayValues[j] == "-1") {
                                 buttons[i].isClicked(displayValues, j); // j is the index in the displayValues which will be updated
                             }
                             }

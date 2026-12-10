@@ -6,6 +6,8 @@ public class Button {
     private int intSymbol = -1;
     private String stringSymbol = "none";
 
+    private String filename;
+
     public Button(int bX, int bY) {
         x = bX;
         y = bY;
@@ -27,21 +29,27 @@ public class Button {
         return stringSymbol;
     }
 
-    public void draw(int Symbol, String filename) { // this is used to draw a button that has a int symbol
+    public String getFileName() {
+        return filename;
+    }
+
+    public void draw(int Symbol, String Filename) { // this is used to draw a button that has a int symbol
         intSymbol = Symbol; // updates the button symbol so that it can be added to the displayValues later
+        filename = Filename;
 
         StdDraw.setPenColor(115, 115, 115);
 
-        StdDraw.filledRectangle(x, y, 2, 2);
+        StdDraw.filledRectangle(x, y, 2.25, 2.25);
         StdDraw.picture(x, y, filename);
     }
 
-    public void draw(String Symbol, String filename) { // this is used to draw a button that has a string symbol
+    public void draw(String Symbol, String Filename) { // this is used to draw a button that has a string symbol
         stringSymbol = Symbol; // updates the button symbol so that it can be added to the displayValues later
+        filename = Filename;
 
         StdDraw.setPenColor(115, 115, 115);
 
-        StdDraw.filledRectangle(x, y, 2, 2);
+        StdDraw.filledRectangle(x, y, 2.25, 2.25);
         StdDraw.picture(x, y, filename);
     }
 

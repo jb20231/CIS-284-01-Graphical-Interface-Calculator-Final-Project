@@ -3,6 +3,21 @@ import java.awt.Color;
 public class setGraphicsBody {
     int panelWidth = 32; // used to draw buttons, dividing the width by the number of buttons per row (4)
     int panelHeight = 38; // this is used to draw buttons, dividing the button panel height by the number of buttons per column (5)
+    
+    public static void drawBackground() {
+        StdDraw.setCanvasSize(800, 800); // sets dimensions to refer to when drawing features and buttons
+        StdDraw.setXscale(0, 50);
+        StdDraw.setYscale(0, 50);
+        StdDraw.clear(Color.blue);
+    }
+
+    public static void drawStaticFeatures() {
+        StdDraw.setPenColor(155, 155, 155);
+        StdDraw.filledRectangle(25, 25, 17.5, 22); // draws the calculator body
+
+        StdDraw.setPenColor(100, 100, 100);
+        StdDraw.filledRectangle(25, 41, 17, 3); // draws the display window
+    }
 
     public static void drawNumButtons(Button[] buttons, String[] buttonImages) {
         int intSymbol = 1; // tracks what int the button will be assigned as its symbol
@@ -38,20 +53,4 @@ public class setGraphicsBody {
             if (i == 11) { column = 36; row = 35; }
         }
     }
-
-    public static void drawBackground() {
-        StdDraw.setCanvasSize(800, 800); // sets dimensions to refer to when drawing features and buttons
-        StdDraw.setXscale(0, 50);
-        StdDraw.setYscale(0, 50);
-        StdDraw.clear(Color.blue);
-    }
-
-    public static void drawStaticFeatures() {
-        StdDraw.setPenColor(155, 155, 155);
-        StdDraw.filledRectangle(25, 25, 16, 22); // draws the calculator body
-
-        StdDraw.setPenColor(100, 100, 100);
-        StdDraw.filledRectangle(25, 41, 12, 3); // draws the display window
-    }
-
 }

@@ -3,9 +3,10 @@ public class slotOperations {
         
     }
 
-    public static void update(String[] displayValues, int j, String filename, Button button) {
-        int leftBorder = 12; // bounds of the display rectangle are 12 on the left and 36 on the right.
+    public static void update(int j, String filename) {
+        int leftBorder = 10; // bounds of the display rectangle are 12 on the left and 36 on the right.
         int y = 41; // this is the center y of the display rectangle
+        if( filename.equals(".")) { y -= 1.5; } // will place a decimal point lower
         if (j == 0) { StdDraw.picture(leftBorder, y, filename); }
         else if (j != 0) { StdDraw.picture(leftBorder + 4 * j, y, filename); }
     }
@@ -14,23 +15,71 @@ public class slotOperations {
         for (int i = 0; i < displayValues.length; i++) {
             displayValues[i] = "-1";
         }
-        StdDraw.filledRectangle(25, 41, 12, 3);
+        StdDraw.setPenColor(100, 100, 100);
+        StdDraw.filledRectangle(25, 41, 17, 3);
     }
 
-    public static void deleteSlot(String[] displayValues, int j) {
+    public static void deleteSlot(String[] displayValues, int j) { // resets slot value to default and takes number off of display
         displayValues[j] = "-1";
-        StdDraw.filledRectangle(12 + 4 * j, 41, 2, 2);
+        StdDraw.setPenColor(100, 100, 100);
+        StdDraw.filledRectangle(10 + 2 * j, 41, 3, 3);
     }
 
-    public static void evaluate(String[] displayValues) {
+    public static void concat(String[] displayValues) { // turns displayValues into a string to be evaluated by the evaluate method
+        String values = "";
         for (int i = 0; i < displayValues.length; i++) {
-            
+            values += displayValues[i];
         }
-        for (int i = 0; i < displayValues.length; i++) { // this loop resets all of the display values
-            displayValues[i] = "-1";
-        }
-        StdDraw.filledRectangle(12, 41, 2, 2);
+        evaluate(values);
     }
+
+    public static double evaluate(String values) { // for using = button, evaluates values string using recursion and order of ops
+        String left = "";
+        String right = "";
+        String[] split = {};
+
+        if (!(values.indexOf("+") == -1)) { 
+            split = values.split("\\+", 2);
+            left = split[0];
+            right = split[1];
+            return evaluate(left) + evaluate(right);
+        }
+        if (!(values.indexOf("-") == -1)) { 
+            split = values.split("-", 2);
+            left = split[0];
+            right = split[1];
+            evaluate(left);
+            evaluate(right);
+            return evaluate(left) - evaluate(right);
+        }
+        if (!(values.indexOf("x") == -1)) {
+            split = values.split("x", 2);
+            left = split[0];
+            right = split[1];
+            evaluate(left);
+            evaluate(right);
+            return evaluate(left) * evaluate(right);
+        }
+        if (!(values.indexOf("/") == -1)) {
+            split = values.split("/", 2);
+            left = split[0];
+            right = split[1];
+            evaluate(left);
+            evaluate(right);
+            return evaluate(left) / evaluate(right);
+        }
+        if (!(values.indexOf(".") == -1)) {
+            StdDraw.filledRectangle(12, 41, 2, 2);
+            System.out.println(Double.parseDouble(values));
+            return Double.parseDouble(values);
+        }
+
+
+        StdDraw.filledRectangle(12, 41, 2, 2);
+        System.out.println(Integer.parseInt(values));
+        return Integer.parseInt(values);
+    }
+      
 
     public static boolean slotsFull(String[] displayValues) {
         int markedVals = 0; // tracks how many values are full

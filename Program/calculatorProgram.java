@@ -36,19 +36,23 @@ public class calculatorProgram {
                 y = StdDraw.mouseY();
 
                 for (int i = 0; i < buttons.length; i++) { // this for loop loops through the buttons array and finds which button is clicked
-                    if (x < buttons[i].getX() + 2 && x > buttons[i].getX() - 2) { // checks if the mouse x falls in x range of button
-                        if (y < buttons[i].getY() + 2 && y > buttons[i].getY() - 2) { // checks if the mouse y falls in y range of button
+                    if (x < buttons[i].getX() + 2.25 && x > buttons[i].getX() - 2.25) { // checks if the mouse x falls in x range of button
+                        if (y < buttons[i].getY() + 2.25 && y > buttons[i].getY() - 2.25) { // checks if the mouse y falls in y range of button
                         for (int j = 0; j < displayValues.length; j++) { // this nested for loop finds the next available slot and passes that slot to the insance method
                             if (buttons[i].getStringSymbol() == "c") { // clear slots
                                 slotOperations.clearSlots(displayValues);
                                 break;
                             }
                             if (buttons[i].getStringSymbol() == "del") {
+                                for (int v = 0; v < displayValues.length; v++) { 
+
+                                } // need to find furthest along value and delete it.
                                 slotOperations.deleteSlot(displayValues, j);
                                 break;
                             }
-                            if (displayValues[j].equals("-1")) {
+                            if (displayValues[j].equals("-1") && !(buttons[i].getStringSymbol().equals("del")) && !(buttons[i].getStringSymbol().equals("c")) && !(buttons[i].getStringSymbol().equals("="))) {
                                 buttons[i].isClicked(displayValues, j); // j is the index in the displayValues which will be updated
+                                slotOperations.update(j, buttons[i].getFileName());
                                 break;
                             }
                             if (slotOperations.slotsFull(displayValues) == true) {

@@ -1,3 +1,5 @@
+import java.io.File;
+import java.io.FileNotFoundException;
 public class slotOperations {
     public static void drawSlots() {
         
@@ -6,7 +8,7 @@ public class slotOperations {
     public static void update(int j, String filename) {
         int leftBorder = 10; // bounds of the display rectangle are 12 on the left and 36 on the right.
         int y = 41; // this is the center y of the display rectangle
-        if( filename.equals(".")) { y -= 1.5; } // will place a decimal point lower
+        if (filename.equals(".")) { y -= 1.5; } // will place a decimal point lower
         if (j == 0) { StdDraw.picture(leftBorder, y, filename); }
         else if (j != 0) { StdDraw.picture(leftBorder + 4 * j, y, filename); }
     }
@@ -25,15 +27,15 @@ public class slotOperations {
         StdDraw.filledRectangle(10 + 2 * j, 41, 3, 3);
     }
 
-    public static void concat(String[] displayValues) { // turns displayValues into a string to be evaluated by the evaluate method
+    public static void concat(String[] displayValues, String[] buttonImages) { // turns displayValues into a string to be evaluated by the evaluate method
         String values = "";
         for (int i = 0; i < displayValues.length; i++) {
             values += displayValues[i];
         }
-        evaluate(values);
+        evaluate(values, buttonImages);
     }
 
-    public static double evaluate(String values) { // for using = button, evaluates values string using recursion and order of ops
+    public static double evaluate(String values, String[] buttonImages) { // for using = button, evaluates values string using recursion and order of ops
         String left = "";
         String right = "";
         String[] split = {};
@@ -42,42 +44,42 @@ public class slotOperations {
             split = values.split("\\+", 2);
             left = split[0];
             right = split[1];
-            return evaluate(left) + evaluate(right);
+            return evaluate(left, buttonImages) + evaluate(right, buttonImages);
         }
         if (!(values.indexOf("-") == -1)) { 
             split = values.split("-", 2);
             left = split[0];
             right = split[1];
-            evaluate(left);
-            evaluate(right);
-            return evaluate(left) - evaluate(right);
+            evaluate(left, buttonImages);
+            evaluate(right, buttonImages);
+            return evaluate(left, buttonImages) - evaluate(right, buttonImages);
         }
         if (!(values.indexOf("x") == -1)) {
             split = values.split("x", 2);
             left = split[0];
             right = split[1];
-            evaluate(left);
-            evaluate(right);
-            return evaluate(left) * evaluate(right);
+            evaluate(left, buttonImages);
+            evaluate(right, buttonImages);
+            return evaluate(left, buttonImages) * evaluate(right, buttonImages);
         }
         if (!(values.indexOf("/") == -1)) {
             split = values.split("/", 2);
             left = split[0];
             right = split[1];
-            evaluate(left);
-            evaluate(right);
-            return evaluate(left) / evaluate(right);
+            evaluate(left, buttonImages);
+            evaluate(right, buttonImages);
+            return evaluate(left, buttonImages) / evaluate(right, buttonImages);
         }
         if (!(values.indexOf(".") == -1)) {
             StdDraw.filledRectangle(12, 41, 2, 2);
-            System.out.println(Double.parseDouble(values));
-            return Double.parseDouble(values);
+            double returnValues = Double.parseDouble(values);
+            setGraphicsBody.equalsSet(returnValues, buttonImages);
+            return returnValues;
         }
 
-
-        StdDraw.filledRectangle(12, 41, 2, 2);
-        System.out.println(Integer.parseInt(values));
-        return Integer.parseInt(values);
+        int returnValues = Integer.parseInt(values);
+        setGraphicsBody.equalsSet(returnValues, buttonImages);
+        return returnValues;
     }
       
 

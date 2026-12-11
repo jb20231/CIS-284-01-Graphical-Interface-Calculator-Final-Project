@@ -1,4 +1,6 @@
 import java.awt.Color;
+import java.io.File;
+import java.io.FileNotFoundException;
 
 public class setGraphicsBody {
     int panelWidth = 32; // used to draw buttons, dividing the width by the number of buttons per row (4)
@@ -51,6 +53,53 @@ public class setGraphicsBody {
             row -= 7;
             index++;
             if (i == 11) { column = 36; row = 35; }
+        }
+    }
+
+    public static void equalsSet(double value, String[] buttonImages) { // updates the displayValues and numbers on screen after evaluating
+        String valueString = Double.toString(value);
+        String filename = "";
+        StdDraw.filledRectangle(25, 41, 17, 3); // clears previous display from view
+
+        for (int i = 0; i < valueString.length(); i++) {
+            char character = valueString.charAt(i);
+            if (character == '0') {
+                filename = buttonImages[9];
+            }
+            if (character == '1') {
+                filename = buttonImages[0];
+            }
+            if (character == '2') {
+                filename = buttonImages[1];
+            }
+            if (character == '3') {
+                filename = buttonImages[2];
+            }
+            if (character == '4') {
+                filename = buttonImages[3];
+            }
+            if (character == '5') {
+                filename = buttonImages[4];
+            }
+            if (character == '6') {
+                filename = buttonImages[5];
+            }
+            if (character == '7') {
+                filename = buttonImages[6];
+            }
+            if (character == '8') {
+                filename = buttonImages[7];
+            }
+            if (character == '9') {
+                filename = buttonImages[8];
+            }
+            if (character == '.') {
+                filename = buttonImages[10];
+            }
+            int y = 41;
+            if (character == '.') { y -= 1.5; }
+            if (i == 0) { StdDraw.picture(10, 41, filename); }
+            else if (i != 0) { StdDraw.picture(10 + 4 * i, 41, filename); }
         }
     }
 }

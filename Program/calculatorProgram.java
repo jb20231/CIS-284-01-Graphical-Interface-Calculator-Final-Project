@@ -50,6 +50,10 @@ public class calculatorProgram {
                                 slotOperations.deleteSlot(displayValues, j);
                                 break;
                             }
+                            if (buttons[i].getStringSymbol() == "=") {
+                                slotOperations.concat(displayValues, buttonImages);
+                                break;
+                            }
                             if (displayValues[j].equals("-1") && !(buttons[i].getStringSymbol().equals("del")) && !(buttons[i].getStringSymbol().equals("c")) && !(buttons[i].getStringSymbol().equals("="))) {
                                 buttons[i].isClicked(displayValues, j); // j is the index in the displayValues which will be updated
                                 slotOperations.update(j, buttons[i].getFileName());

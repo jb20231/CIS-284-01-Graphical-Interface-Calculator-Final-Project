@@ -9,7 +9,7 @@ public class calculatorProgram {
         String filenames = "one.png two.png three.png four.png five.png six.png seven.png eight.png nine.png zero.png period.png clear.png plus.png minus.png multiply.png divide.png equals.png delete.png";
         String[] buttonImages = filenames.split(" "); // holds all the filenames to draw the button images on the panel using .draw
 
-        String[] stringSymbol = {".", "c", "+", "-", "x", "/", "=", "del"};
+        String[] stringSymbol = {".", "c", "+", "n", "x", "/", "=", "del"};
 
         Button[] buttons = new Button[18]; // this array stores all of the button objects on the button panel
 
@@ -28,6 +28,8 @@ public class calculatorProgram {
 
         // * // * // * // * // * // * // * //
 
+        boolean equals = false; // tracks if the equals sign was the last button pressed
+
         while (true) { // this loop handles active program processes (button presses)
             double x = 0; // resets click coordinates
             double y = 0; // resets click coordinates
@@ -41,25 +43,32 @@ public class calculatorProgram {
                         for (int j = 0; j < displayValues.length; j++) { // this nested for loop finds the next available slot and passes that slot to the insance method
                             if (buttons[i].getStringSymbol() == "c") { // clear slots
                                 slotOperations.clearSlots(displayValues);
+                                StdDraw.pause(10);
+                                equals = false;
                                 break;
                             }
-                            if (buttons[i].getStringSymbol() == "del") {
+                            if (buttons[i].getStringSymbol() == "del" && equals == false) {
                                 for (int v = 0; v < displayValues.length; v++) { 
-
-                                } // need to find furthest along value and delete it.
-                                slotOperations.deleteSlot(displayValues, j);
+                                    if (v == displayValues.length - 1) {
+                                        slotOperations.deleteSlot(displayValues, v);
+                                    }
+                                    else if (displayValues[v + 1].equals("-1")) {
+                                        slotOperations.deleteSlot(displayValues, v);
+                                    }
+                                }
+                                StdDraw.pause(10);
                                 break;
                             }
-                            if (buttons[i].getStringSymbol() == "=") {
+                            if (buttons[i].getStringSymbol() == "=" && equals == false) {
                                 slotOperations.concat(displayValues, buttonImages);
+                                StdDraw.pause(10);
+                                equals = true;
                                 break;
                             }
-                            if (displayValues[j].equals("-1") && !(buttons[i].getStringSymbol().equals("del")) && !(buttons[i].getStringSymbol().equals("c")) && !(buttons[i].getStringSymbol().equals("="))) {
+                            if (displayValues[j].equals("-1") && !(buttons[i].getStringSymbol().equals("del")) && !(buttons[i].getStringSymbol().equals("c")) && !(buttons[i].getStringSymbol().equals("=")) && equals == false) {
                                 buttons[i].isClicked(displayValues, j); // j is the index in the displayValues which will be updated
                                 slotOperations.update(j, buttons[i].getFileName());
-                                break;
-                            }
-                            if (slotOperations.slotsFull(displayValues) == true) {
+                                StdDraw.pause(10);
                                 break;
                             }
                             }

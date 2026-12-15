@@ -1,14 +1,11 @@
 import java.io.File;
 import java.io.FileNotFoundException;
 public class slotOperations {
-    public static void drawSlots() {
-        
-    }
 
     public static void update(int j, String filename) {
         int leftBorder = 10; // bounds of the display rectangle are 12 on the left and 36 on the right.
         int y = 41; // this is the center y of the display rectangle
-        if (filename.equals(".")) { y -= 1.5; } // will place a decimal point lower
+        if (filename.equals(".")) { y = 39; } // will place a decimal point lower
         if (j == 0) { StdDraw.picture(leftBorder, y, filename); }
         else if (j != 0) { StdDraw.picture(leftBorder + 4 * j, y, filename); }
     }
@@ -24,21 +21,27 @@ public class slotOperations {
     public static void deleteSlot(String[] displayValues, int j) { // resets slot value to default and takes number off of display
         displayValues[j] = "-1";
         StdDraw.setPenColor(100, 100, 100);
-        StdDraw.filledRectangle(10 + 2 * j, 41, 3, 3);
+
+        if (j == 0) {StdDraw.filledRectangle(10.5, 41, 2.5, 3); }
+        if (!(j == 0)) { StdDraw.filledRectangle(10 + 4 * j, 41, 2.5, 3); }
     }
 
     public static void concat(String[] displayValues, String[] buttonImages) { // turns displayValues into a string to be evaluated by the evaluate method
         String values = "";
         for (int i = 0; i < displayValues.length; i++) {
-            values += displayValues[i];
+            if (!displayValues[i].equals("-1")) {
+                 values += displayValues[i];
+            }
         }
-        evaluate(values, buttonImages);
+        double display = evaluate(values, buttonImages);
+        setGraphicsBody.equalsSet(display, buttonImages);
     }
 
+    static double returnError = 0.0;
     public static double evaluate(String values, String[] buttonImages) { // for using = button, evaluates values string using recursion and order of ops
         String left = "";
         String right = "";
-        String[] split = {};
+        String[] split = {};   
 
         if (!(values.indexOf("+") == -1)) { 
             split = values.split("\\+", 2);
@@ -46,8 +49,8 @@ public class slotOperations {
             right = split[1];
             return evaluate(left, buttonImages) + evaluate(right, buttonImages);
         }
-        if (!(values.indexOf("-") == -1)) { 
-            split = values.split("-", 2);
+        if (!(values.indexOf("n") == -1)) { 
+            split = values.split("n", 2);
             left = split[0];
             right = split[1];
             evaluate(left, buttonImages);
@@ -71,35 +74,11 @@ public class slotOperations {
             return evaluate(left, buttonImages) / evaluate(right, buttonImages);
         }
         if (!(values.indexOf(".") == -1)) {
-            StdDraw.filledRectangle(12, 41, 2, 2);
             double returnValues = Double.parseDouble(values);
-            setGraphicsBody.equalsSet(returnValues, buttonImages);
             return returnValues;
         }
 
         int returnValues = Integer.parseInt(values);
-        setGraphicsBody.equalsSet(returnValues, buttonImages);
         return returnValues;
-    }
-      
-
-    public static boolean slotsFull(String[] displayValues) {
-        int markedVals = 0; // tracks how many values are full
-        for (int i = 0; i < displayValues.length; i++) {
-            if (!(displayValues[i].equals("-1"))) {
-                markedVals +=1;
-            }
-        }
-        
-        if (markedVals == displayValues.length) { return true; }
-        else { return false; }
-    }
-
-    public static void del(String[] displayValues) {
-
-    }
-
-    public static void clear(String[] displayValues) {
-
     }
 }

@@ -59,10 +59,11 @@ public class setGraphicsBody {
     public static void equalsSet(double value, String[] buttonImages) { // updates the displayValues and numbers on screen after evaluating
         String valueString = Double.toString(value);
         String filename = "";
+        char character;
         StdDraw.filledRectangle(25, 41, 17, 3); // clears previous display from view
 
         for (int i = 0; i < valueString.length(); i++) {
-            char character = valueString.charAt(i);
+            character = valueString.charAt(i);
             if (character == '0') {
                 filename = buttonImages[9];
             }
@@ -96,10 +97,13 @@ public class setGraphicsBody {
             if (character == '.') {
                 filename = buttonImages[10];
             }
+            if (character == '-') {
+                filename = buttonImages[13];
+            }
             int y = 41;
-            if (character == '.') { y -= 1.5; }
-            if (i == 0) { StdDraw.picture(10, 41, filename); }
-            else if (i != 0) { StdDraw.picture(10 + 4 * i, 41, filename); }
+            if (character == '.') { y = 39; }
+            if (i == 0) { StdDraw.picture(10, y, filename); }
+            if (i != 0) { StdDraw.picture(10 + 4 * i, y, filename); }
         }
     }
 }

@@ -44,10 +44,11 @@ public class setGraphicsBody {
         int column = 12; // used to iterate through columns to place the buttons
         int row = 28; // used to iterate through rows to place the button
 
-        for (int i = 10; i < 18; i++) { // sets the remainder of the buttons
+        for (int i = 10; i < 19; i++) { // sets the remainder of the buttons
             if (i == 10) { column = 12; row = 7; } // sets position to place the period button
             if (i == 11) { column = 28; row = 7; } // sets position to place the delete button
             if (i == 17) { column = 28; row = 35; } // sets coordinates for placing the last button, the delete
+            if (i == 18) { column = 20; row = 35; buttons[i] = new Button(column, row); buttons[i].draw(stringSymbol[index], buttonImages[18]); return; }
             buttons[i] = new Button(column, row);
             buttons[i].draw(stringSymbol[index], buttonImages[i]); // draws button and sets its symbol
             row -= 7;

@@ -6,12 +6,12 @@ public class calculatorProgram {
 
     public static void main(String[] args) {
 
-        String filenames = "one.png two.png three.png four.png five.png six.png seven.png eight.png nine.png zero.png period.png clear.png plus.png minus.png multiply.png divide.png equals.png delete.png";
+        String filenames = "one.png two.png three.png four.png five.png six.png seven.png eight.png nine.png zero.png period.png clear.png plus.png minus.png multiply.png divide.png equals.png delete.png negative.png";
         String[] buttonImages = filenames.split(" "); // holds all the filenames to draw the button images on the panel using .draw
 
-        String[] stringSymbol = {".", "c", "+", "n", "x", "/", "=", "del"};
+        String[] stringSymbol = {".", "c", "+", "n", "x", "/", "=", "del", "-"};
 
-        Button[] buttons = new Button[18]; // this array stores all of the button objects on the button panel
+        Button[] buttons = new Button[19]; // this array stores all of the button objects on the button panel
 
         String[] displayValues = {"-1", "-1", "-1", "-1", "-1", "-1", "-1", "-1"}; // this variable holds the list of values present in the display which will be used for calcs
 

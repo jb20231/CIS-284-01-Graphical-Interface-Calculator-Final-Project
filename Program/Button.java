@@ -53,14 +53,16 @@ public class Button {
         StdDraw.picture(x, y, filename);
     }
 
-    public void isClicked(String[] displayList, int j) {
+    public void isClicked(String[] displayList, int j, String fileName) {
         if (stringSymbol.equals("none") && intSymbol != -1) {
-            displayList[j] = Integer.toString(intSymbol); // updates the displayValues index with the button's symbol if it is an int
-            System.out.println(displayList[j]);
+                displayList[j] = Integer.toString(intSymbol); // updates the displayValues index with the button's symbol if it is an int
+                System.out.println(displayList[j]);
+                slotOperations.update(j, fileName);
         }
         if (intSymbol == -1 && !(stringSymbol.equals("none"))) {
-            displayList[j] = stringSymbol; // updates the displayValues index with the button's symbol if it is a string
-            System.out.println(displayList[j]);
+                displayList[j] = stringSymbol; // updates the displayValues index with the button's symbol if it is an int
+                System.out.println(displayList[j]);
+                slotOperations.update(j, fileName);
+            }
         }
-    }
 }

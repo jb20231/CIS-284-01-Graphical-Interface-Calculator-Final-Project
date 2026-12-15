@@ -48,7 +48,7 @@ public class setGraphicsBody {
             if (i == 10) { column = 12; row = 7; } // sets position to place the period button
             if (i == 11) { column = 28; row = 7; } // sets position to place the delete button
             if (i == 17) { column = 28; row = 35; } // sets coordinates for placing the last button, the delete
-            if (i == 18) { column = 20; row = 35; buttons[i] = new Button(column, row); buttons[i].draw(stringSymbol[index], buttonImages[18]); return; }
+            if (i == 18) { column = 20; row = 35; buttons[i] = new Button(column, row); buttons[i].draw(stringSymbol[8], buttonImages[18]); return; }
             buttons[i] = new Button(column, row);
             buttons[i].draw(stringSymbol[index], buttonImages[i]); // draws button and sets its symbol
             row -= 7;
@@ -105,6 +105,7 @@ public class setGraphicsBody {
             if (character == '.') { y = 39; }
             if (i == 0) { StdDraw.picture(10, y, filename); }
             if (i != 0) { StdDraw.picture(10 + 4 * i, y, filename); }
+            if (i == 7) { break; }
         }
     }
 }

@@ -60,14 +60,28 @@ public class calculatorProgram {
                                 break;
                             }
                             if (buttons[i].getStringSymbol() == "=" && equals == false) {
-                                slotOperations.concat(displayValues, buttonImages);
+                                boolean perform = true;
+                                for (int v = 0; v < displayValues.length; v++) { // checks logic of the operators to see if they are valid
+                                    if (v == 0) {
+                                        if (displayValues[v].equals("+") || displayValues[v].equals("n") || displayValues[v].equals("x") || displayValues[v].equals("/")) { perform = false; }
+                                    }
+                                    else if (displayValues[v].equals("+") || displayValues[v].equals("n") || displayValues[v].equals("x") || displayValues[v].equals("/")) {
+                                        if (displayValues[v - 1].equals("+") || displayValues[v - 1].equals("n") || displayValues[v - 1].equals("x") || displayValues[v - 1].equals("/")) { perform = false; }
+                                    }
+                                    else if (displayValues[v].equals("-")) {
+                                        if (displayValues[v - 1].equals("-")) { perform = false; }
+                                    }
+                                    }
+                                if (perform == true) { // if perform is false from above checks, the program will not evaluate the improper input
+                                    slotOperations.concat(displayValues, buttonImages);
+                                    equals = true;
+                                }
                                 StdDraw.pause(10);
-                                equals = true;
                                 break;
+                                
                             }
                             if (displayValues[j].equals("-1") && !(buttons[i].getStringSymbol().equals("del")) && !(buttons[i].getStringSymbol().equals("c")) && !(buttons[i].getStringSymbol().equals("=")) && equals == false) {
-                                buttons[i].isClicked(displayValues, j); // j is the index in the displayValues which will be updated
-                                slotOperations.update(j, buttons[i].getFileName());
+                                buttons[i].isClicked(displayValues, j, buttons[i].getFileName()); // j is the index in the displayValues which will be updated
                                 StdDraw.pause(10);
                                 break;
                             }

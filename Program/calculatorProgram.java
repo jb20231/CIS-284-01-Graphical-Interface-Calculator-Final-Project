@@ -65,14 +65,14 @@ public class calculatorProgram {
                                     if (v == 0) {
                                         if (displayValues[v].equals("+") || displayValues[v].equals("n") || displayValues[v].equals("x") || displayValues[v].equals("/")) { perform = false; }
                                     }
-                                    else if (displayValues[v].equals("+") || displayValues[v].equals("n") || displayValues[v].equals("x") || displayValues[v].equals("/")) {
-                                        if (displayValues[v - 1].equals("+") || displayValues[v - 1].equals("n") || displayValues[v - 1].equals("x") || displayValues[v - 1].equals("/")) { perform = false; }
-                                    }
                                     else if (v == 7) {
                                         if (displayValues[v].equals("+") || displayValues[v].equals("n") || displayValues[v].equals("x") || displayValues[v].equals("/") || displayValues[v].equals("-")) { perform = false; }
                                     }
+                                    else if (displayValues[v].equals("+") || displayValues[v].equals("n") || displayValues[v].equals("x") || displayValues[v].equals("/")) {
+                                        if (displayValues[v - 1].equals("+") || displayValues[v - 1].equals("n") || displayValues[v - 1].equals("x") || displayValues[v - 1].equals("/")) { perform = false; }
+                                    }
                                     else if (v != 7) {
-                                        if (displayValues[v + 1].equals("+") || displayValues[v + 1].equals("n") || displayValues[v + 1].equals("x") || displayValues[v + 1].equals("/") || displayValues[v + 1].equals("-")) { perform = false;}
+                                        if (displayValues[v + 1].equals("+") || displayValues[v + 1].equals("n") || displayValues[v + 1].equals("x") || displayValues[v + 1].equals("/") || displayValues[v + 1].equals("-") || displayValues[v + 1].equals(".")) { perform = false;}
                                     }
                                     else if (displayValues[v].equals("-")) {
                                         if (displayValues[v - 1].equals("-")) { perform = false; }
